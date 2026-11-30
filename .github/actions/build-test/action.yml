@@ -1,0 +1,69 @@
+name: Build and test PS2 Servers Edge
+description: Build a multi-platform image and smoke-test both variants locally
+outputs:
+  dev-tag:
+    description: Development tag for the qualified image
+    value: ${{ steps.version.outputs.dev-tag }}
+runs:
+  using: composite
+  steps:
+    - uses: docker/setup-docker-action@3f1ab1ab0e29231562e4db4ca600c1a49653bac6 # v5.7.0
+      with:
+        daemon-config: '{"features":{"containerd-snapshotter":true}}'
+
+    - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      with:
+        platforms: arm64
+
+    - name: Select build cache scopes
+      id: cache
+      shell: bash
+      run: |
+        main_scope=ps2-servers-edge-main
+        scopes=("$main_scope")
+        if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+          branch=${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}
+          # Hash arbitrary branch names so the scope is safe in Buildx's CSV options.
+          hash=$(printf '%s' "$branch" | sha256sum)
+          scopes=("ps2-servers-edge-branch-${hash%% *}" "$main_scope")
+        fi
+
+        {
+          printf 'write-scope=%s\n' "${scopes[0]}"
+          printf 'read-scopes<<EOF\n'
+          printf 'type=gha,scope=%s\n' "${scopes[@]}"
+          printf 'EOF\n'
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Read canonical version and source revision
+      id: version
+      shell: bash
+      run: |
+        version="$(python3 tools/version_source.py --print-display)-dev.$GITHUB_SHA"
+        printf 'version=%s\ndev-tag=v%s\n' "$version" "$version" >> "$GITHUB_OUTPUT"
+
+    - name: Build image
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+      env:
+        DOCKER_BUILD_RECORD_UPLOAD: "false"
+      with:
+        context: .
+        file: packaging/docker/Dockerfile.edge
+        platforms: linux/amd64,linux/arm64
+        load: true
+        tags: ps2servers-edge:ci
+        build-args: VERSION=${{ steps.version.outputs.version }}
+        labels: |
+          org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          org.opencontainers.image.revision=${{ github.sha }}
+        cache-from: ${{ steps.cache.outputs.read-scopes }}
+        cache-to: type=gha,scope=${{ steps.cache.outputs.write-scope }},mode=max
+
+    - name: Smoke-test both platforms
+      shell: bash
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        for platform in linux/amd64 linux/arm64; do
+          bash packaging/docker/smoke-test.sh ps2servers-edge:ci "$platform" "$VERSION"
+        done

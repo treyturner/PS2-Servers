@@ -36,6 +36,41 @@ The image accepts the `PORT`, `DATA_PORT`, `PROTOCOL_MODE`, `PEER_TIMEOUT`, and
 `LOG_FORMAT` environment variables. Keep discovery on `62966` for stock PS2
 clients.
 
+## Docker Compose on QNAP or Linux
+
+Choose a published tag from either registry.
+
+- `ghcr.io/treyturner/ps2-servers-edge:vX.Y.Z`
+- `forgejo.treyturner.info/treyturner/ps2-servers-edge:vX.Y.Z`
+
+Save this as `compose.yaml` and point the bind source at your game library.
+
+```yaml
+services:
+  edge:
+    image: ghcr.io/treyturner/ps2-servers-edge:vX.Y.Z
+    restart: unless-stopped
+    network_mode: host
+    user: "65532:65532"
+    read_only: true
+    volumes:
+      - type: bind
+        source: /path/to/games
+        target: /games
+        read_only: true
+```
+
+Run `docker compose up -d`. Keep UDP `62966` (broadcast discovery) and
+`62967` (data) available on the host and allowed on the LAN. Host networking
+uses those ports directly. Grant numeric UID/GID `65532:65532` read access
+to the files and traversal access to the directories, using the NAS share's
+permissions or ACLs. Use a numeric `user` override if your share requires a
+different non-root identity.
+
+PS2 DVD CHDs are available as virtual `.chd.iso` files. Supported raw CD
+CHDs also appear as a virtual same-stem CUE/BIN pair for RiptOPL clients that
+read those formats.
+
 ## Set up on Unraid
 
 In **Docker → Add Container**, set **Repository** to
@@ -58,10 +93,23 @@ and its codecs linked statically. The builder uses the same libchdr pin as
 the Desktop/Core packaging script. Buildx needs QEMU registered for any
 non-native target platform.
 
-The container workflow qualifies amd64 and arm64 on relevant pull requests
-and publishes both variants for version tags.
-The repository owner must set the GHCR package visibility to **Public** after
-the first successful publication to enable anonymous pulls.
+## Fork publication
+
+Pull requests into `main` qualify amd64 and arm64. Pushes to the fork's
+`main` qualify and publish the same image index to both registries under
+`v<VERSION>-dev.<FULL_SHA>`. The version comes from the project's release
+metadata and the image records the full commit SHA.
+
+Run **Promote image** from `main` with a published development tag to apply
+its canonical version tag in both registries. Select **is-latest** to update
+`latest` in the same operation. Promotion verifies and retags the existing
+index and both of its platform manifests.
+
+GHCR authentication uses the workflow's `GITHUB_TOKEN` and package write
+access. Forgejo uses the `FORGEJO_REGISTRY_TOKEN` secret with package write
+access and the optional `FORGEJO_REGISTRY_USERNAME` variable, which defaults
+to the GitHub repository owner. Set package visibility to public in each
+registry to enable anonymous pulls.
 
 The image includes licenses in `/licenses`. The notices for Zstandard 1.5.7,
 its bundled xxHash 0.8.2, and musl 1.2.6 come from their upstream source trees.

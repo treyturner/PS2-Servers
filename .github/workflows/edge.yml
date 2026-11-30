@@ -224,7 +224,7 @@ jobs:
     name: Build Edge
     needs: [test, udpfs-parity]
     # Tagged releases use release.yml's shared job so its notes see these artifacts.
-    if: github.ref_type != 'tag'
+    if: github.ref_type != 'tag' && (github.event_name == 'pull_request' || github.repository == 'NathanNeurotic/PS2-Servers')
     permissions:
       contents: write
       id-token: write

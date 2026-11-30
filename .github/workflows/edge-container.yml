@@ -2,86 +2,18 @@ name: Edge container image
 
 on:
   pull_request:
-    paths:
-      - "native/ps2servers-edge/**"
-      - "packaging/docker/**"
-      - "conformance/integration/udpfs_probe.py"
-      - "build/build_libchdr.py"
-      - "tests/fixtures/cd_chd/**"
-      - "tests/fixtures/ra_hash/synthetic-identity.chd"
-      - "tests/test_disc_identity.py"
-      - "launcher/disc_identity.py"
-      - "tools/version_source.py"
-      - "launcher/release_metadata.py"
-      - "LICENSE"
-      - "NOTICE.md"
-      - "THIRD_PARTY_NOTICES.md"
-      - ".github/workflows/edge-container.yml"
-  push:
-    tags: ["v*"]
-  workflow_dispatch:
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
   smoke:
-    name: Qualify Edge container (${{ matrix.arch }})
+    name: Build and test Edge container
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: [amd64, arm64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        if: matrix.arch == 'arm64'
-        with:
-          platforms: arm64
-      - name: Build and test the local image
-        env:
-          PLATFORM: linux/${{ matrix.arch }}
-        run: |
-          set -euo pipefail
-          version="$(python3 tools/version_source.py --print-display)"
-          docker buildx build --platform "$PLATFORM" --load \
-            --file packaging/docker/Dockerfile.edge --build-arg "VERSION=$version" \
-            --tag ps2servers-edge:test .
-          bash packaging/docker/smoke-test.sh ps2servers-edge:test "$PLATFORM" "$version"
-
-  publish:
-    name: Publish versioned amd64 and arm64 images to GHCR
-    needs: smoke
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Verify the version tag
-        run: python3 tools/version_source.py --check-tag "$GITHUB_REF_NAME"
-      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
-        with:
-          platforms: arm64
-      - name: Log in to GHCR
-        env:
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-      - name: Build and push the platform index
-        shell: bash
-        run: |
-          set -euo pipefail
-          image="ghcr.io/${GITHUB_REPOSITORY,,}-edge:$GITHUB_REF_NAME"
-          docker buildx create --driver docker-container --use
-          docker buildx build --platform linux/amd64,linux/arm64 \
-            --file packaging/docker/Dockerfile.edge \
-            --build-arg "VERSION=${GITHUB_REF_NAME#v}" \
-            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
-            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            --tag "$image" --push .
+      - uses: ./.github/actions/build-test

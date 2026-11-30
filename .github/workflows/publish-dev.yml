@@ -1,0 +1,49 @@
+name: Publish dev image
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    if: github.repository == 'treyturner/PS2-Servers'
+    name: Build, test and publish dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/build-test
+        id: build
+      - uses: ./.github/actions/registry-login
+        id: registry
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          forgejo-token: ${{ secrets.FORGEJO_REGISTRY_TOKEN }}
+          forgejo-username: ${{ vars.FORGEJO_REGISTRY_USERNAME }}
+      - name: Push and verify the tested image index
+        shell: bash
+        env:
+          DEV_TAG: ${{ steps.build.outputs.dev-tag }}
+          GHCR_IMAGE: ${{ steps.registry.outputs.ghcr-image }}
+          FORGEJO_IMAGE: ${{ steps.registry.outputs.forgejo-image }}
+        run: |
+          source .github/scripts/edge-image-index.sh
+          tested=$(docker image inspect ps2servers-edge:ci --format '{{ .Descriptor.Digest }}')
+          [[ "$tested" =~ ^sha256:[0-9a-f]{64}$ ]]
+          for image in "$GHCR_IMAGE" "$FORGEJO_IMAGE"; do
+            dev="$image:$DEV_TAG"
+            docker tag ps2servers-edge:ci "$dev"
+            docker push "$dev"
+            published=$(edge_index_digest "$dev")
+            if [[ "$published" != "$tested" ]]; then
+              echo "$dev points to $published, expected tested index $tested" >&2
+              exit 1
+            fi
+            echo "Verified $dev at $published (linux/amd64 and linux/arm64)"
+          done
