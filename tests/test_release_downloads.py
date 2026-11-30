@@ -42,6 +42,14 @@ def workflow_script(text, step_name):
         if line.startswith(" " * 10) or not line.strip())
 
 
+def release_test_environment(**overrides):
+    env = dict(os.environ, **overrides)
+    # Exercise the upstream URL defaults even when CI runs in a fork.
+    env.pop("GITHUB_REPOSITORY", None)
+    env.pop("GITHUB_SERVER_URL", None)
+    return env
+
+
 class ReleaseDownloadTests(unittest.TestCase):
     def test_source_and_platform_rows(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -52,7 +60,7 @@ class ReleaseDownloadTests(unittest.TestCase):
             script_copy = Path(temp, "release-downloads.sh")
             shutil.copy(SCRIPT, script_copy)
             command = "source ./release-downloads.sh; row 'Source / inspection' PS2Servers-source.zip '' ''; edge_rows"
-            env = dict(os.environ, RELEASE_TAG="v0.0.0-test")
+            env = release_test_environment(RELEASE_TAG="v0.0.0-test")
             output = subprocess.check_output(
                 [bash_command(), "-c", command], cwd=temp, text=True, env=env)
         self.assertIn(
@@ -158,8 +166,7 @@ class ReleaseDownloadTests(unittest.TestCase):
             shutil.copy(ROOT / ".github" / "release-notes-common.md",
                         Path(temp, ".github", "release-notes-common.md"))
             output = Path(temp, "github-output")
-            env = dict(
-                os.environ,
+            env = release_test_environment(
                 GITHUB_WORKSPACE=shell_path(ROOT),
                 RUNNER_TEMP=".",
                 GITHUB_OUTPUT=shell_path(output),
