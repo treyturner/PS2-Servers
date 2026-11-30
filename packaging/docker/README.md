@@ -4,6 +4,12 @@ The image serves a games directory over UDPFS in read-only mode. It runs as UID
 and GID `65532` on Linux amd64 and arm64. The mounted directory and its contents
 must be readable by that user, and directories must be traversable.
 
+The standard image serves CHD over UDPFS alongside ISO, CSO, and ZSO. It
+provides a decoded `.chd.iso` view and, for supported raw CD CHD v5 tracks,
+virtual `.cue` and `.bin` files. The BIN contains 2352-byte sectors without
+subchannel data. Direct opens of a `.chd` path serve the original container.
+See the [Edge compression matrix](../../docs/EDGE.md#compression-matrix).
+
 ## Run a release image
 
 Use a published version tag from the
@@ -47,6 +53,18 @@ Run this from the repository root, then use the same run command with
 docker build -f packaging/docker/Dockerfile.edge -t ps2servers-edge:local .
 ```
 
-The container workflow builds the amd64 and arm64 variants for version tags.
+The image uses a single musl-linked executable in `scratch`, with libchdr
+and its codecs linked statically. The builder uses the same libchdr pin as
+the Desktop/Core packaging script. Buildx needs QEMU registered for any
+non-native target platform.
+
+The container workflow qualifies amd64 and arm64 on relevant pull requests
+and publishes both variants for version tags.
 The repository owner must set the GHCR package visibility to **Public** after
 the first successful publication to enable anonymous pulls.
+
+The image includes licenses in `/licenses`. The notices for Zstandard 1.5.7,
+its bundled xxHash 0.8.2, and musl 1.2.6 come from their upstream source trees.
+[Zstandard license](https://github.com/facebook/zstd/blob/v1.5.7/LICENSE) ·
+[xxHash license](https://github.com/Cyan4973/xxHash/blob/v0.8.2/LICENSE) ·
+[musl copyright](https://git.musl-libc.org/cgit/musl/tree/COPYRIGHT?h=v1.2.6)

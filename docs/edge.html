@@ -86,6 +86,7 @@ Running a full Python interpreter and desktop UI on an embedded MIPS/ARM router 
       <li><b>SMBv1 Server:</b> Guest-authenticated file sharing on TCP 1111 for standard OPL.</li>
       <li><b>Embedded Web UI:</b> Responsive web management console for LAN monitoring and service control.</li>
       <li><b>CSO &amp; ZSO Decoding:</b> Decompresses CSO and ZSO disc containers on the fly with a bounded block cache.</li>
+      <li><b>CHD Decoding:</b> The standard Docker image includes libchdr. Standalone source builds can enable CHD with CGO and <code>-tags chd</code>. Generic CGO-free downloads omit CHD.</li>
       <li><b>Transfer Telemetry:</b> Structured JSON logging and real-time bandwidth metrics via <code>--metrics</code>.</li>
     </ul>
   </article>
@@ -95,7 +96,6 @@ Running a full Python interpreter and desktop UI on an embedded MIPS/ARM router 
     <ul>
       <li><b>No SMB2 / SMB3:</b> Edge focuses strictly on lightweight guest SMBv1. For authenticated SMB2/3, run Desktop or Core.</li>
       <li><b>No HTTP Game Streaming:</b> Edge's web server is dedicated exclusively to the Web UI management dashboard.</li>
-      <li><b>No CHD Decompression:</b> Native <code>libchdr</code> dependencies are omitted to maintain 100% static linking portability across esoteric router toolchains.</li>
     </ul>
   </article>
 </div>
