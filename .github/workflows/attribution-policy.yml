@@ -58,8 +58,14 @@ jobs:
           if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             git fetch origin "$DEFAULT_BRANCH":refs/remotes/origin/"$DEFAULT_BRANCH"
             BEFORE=$(git merge-base "origin/${DEFAULT_BRANCH}" "$AFTER")
-          elif ! git merge-base --is-ancestor "$BEFORE" "$AFTER"; then
-            BEFORE=$(git merge-base "$BEFORE" "$AFTER")
+          else
+            # A force-pushed tip may no longer be in the checked-out history.
+            if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+              git fetch --no-tags origin "$BEFORE"
+            fi
+            if ! git merge-base --is-ancestor "$BEFORE" "$AFTER"; then
+              BEFORE=$(git merge-base "$BEFORE" "$AFTER")
+            fi
           fi
           git log --format='%H%x00%B%x00' "$BEFORE..$AFTER" > /tmp/attribution-pushed-commits.log
           if [ ! -s /tmp/attribution-pushed-commits.log ]; then
