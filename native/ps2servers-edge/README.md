@@ -138,7 +138,8 @@ reports failure rather than faking a successful save.
 
 ## Optional CHD builds
 
-Generic static downloads omit CHD. To enable it from source, install libchdr and
+The standard Docker image bundles a static libchdr build on amd64 and arm64.
+Generic CGO-free downloads omit CHD. To enable it from source, install libchdr and
 build with `CGO_ENABLED=1 go build -tags chd ./cmd/ps2servers-edge`. That build
 advertises `game.chd.iso` and decodes virtual aliases through the same bounded
 cache as CSO/ZSO; direct `.chd` paths remain raw. Default builds list real CHD

@@ -224,7 +224,7 @@ python ps2servers.py serve http --root-dir /srv/ps2 --port 1100</code></pre>
       <td><b>CHD Format Support</b></td>
       <td><span class="icon icon-good"></span> Yes (via <code>libchdr</code>)</td>
       <td><span class="icon icon-good"></span> Yes (via <code>libchdr</code>)</td>
-      <td><span class="icon icon-bad"></span> No (Excluded from static builds)</td>
+      <td>Yes in the Docker image or a CHD-enabled source build. Generic CGO-free downloads omit CHD.</td>
       <td><span class="icon icon-bad"></span> No (Use Desktop / Core)</td>
     </tr>
     <tr>
@@ -250,7 +250,7 @@ python ps2servers.py serve http --root-dir /srv/ps2 --port 1100</code></pre>
   <li><b>Choose Android</b> if you want to serve games from a phone or tablet over Wi-Fi, hotspot, or USB-Ethernet tethering, or share Mobile Data internet with your console.</li>
   <li><b>Choose Core</b> if you have an existing Linux server with Python installed, run games from Docker containers, or want to script headless background services.</li>
   <li><b>Choose Edge</b> if you want to run servers 24/7 on an OpenWrt router, Raspberry Pi, home NAS, or old low-power hardware without a monitor or desktop environment.</li>
-  <li><b>Choose Desktop/Core</b> if you have disc images in <b>CHD format</b>.</li>
+  <li><b>Choose the Edge Docker image or Desktop/Core with libchdr</b> if you have disc images in <b>CHD format</b>.</li>
 </ul>
 
 </main>

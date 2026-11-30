@@ -18,6 +18,7 @@ concurrency:
 jobs:
   build:
     name: Build ${{ matrix.asset_name }}
+    if: github.repository == 'NathanNeurotic/PS2-Servers'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -256,6 +257,7 @@ jobs:
 
   source:
     name: Package source archive
+    if: github.repository == 'NathanNeurotic/PS2-Servers'
     runs-on: ubuntu-latest
 
     steps:
@@ -281,6 +283,7 @@ jobs:
 
   android:
     name: Build PS2Servers-android.apk
+    if: github.repository == 'NathanNeurotic/PS2-Servers'
     runs-on: ubuntu-22.04
     permissions:
       contents: read
@@ -353,6 +356,7 @@ jobs:
   # appear. Router users previously had to dig through workflow artifacts.
   edge:
     name: Build Edge binaries
+    if: github.repository == 'NathanNeurotic/PS2-Servers'
     permissions:
       contents: write
       id-token: write

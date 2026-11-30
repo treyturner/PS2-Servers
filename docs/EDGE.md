@@ -172,24 +172,26 @@ OS reports `armv7l` and needs the armv7 build even though the hardware is
 architecture reported by the NAS shell and keep the game share mounted before
 the service starts.
 
+For a Linux Docker host, including Unraid, see the
+[Edge container setup](../packaging/docker/README.md).
+
 ## Compression matrix
 
-| Format | Desktop/Core | Edge generic static builds | Edge source build with `-tags chd` |
-|---|---:|---:|---:|
-| ISO | Yes | Yes | Yes |
-| CSO/CISO | Yes | Yes, pure Go zlib | Yes |
-| ZSO/ZISO | Yes when LZ4 is available | Yes, bounded pure-Go LZ4 block decoder | Yes |
-| CHD | Yes when `libchdr` is available | No | Yes, with CGO and libchdr |
+| Format | Desktop/Core | Edge generic CGO-free downloads | Edge Docker image | Edge source build with `-tags chd` |
+|---|---:|---:|---:|---:|
+| ISO | Yes | Yes | Yes | Yes |
+| CSO/CISO | Yes | Yes, pure Go zlib | Yes | Yes |
+| ZSO/ZISO | Yes when LZ4 is available | Yes, bounded pure-Go LZ4 block decoder | Yes | Yes |
+| CHD | Yes when `libchdr` is available | No | Yes, bundled | Yes, with CGO and libchdr |
 
-Generic CGO-free Edge downloads remain CHD-free. To build optional CHD support
-from source, install libchdr and compile with
-`CGO_ENABLED=1 go build -tags chd ./cmd/ps2servers-edge`. Only that build
-advertises `.chd.iso` aliases and virtual `.cue`/`.bin` pairs for supported raw
+The standard amd64 and arm64 Docker image includes statically linked libchdr.
+For an optional standalone CHD build, install libchdr and compile with
+`CGO_ENABLED=1 go build -tags chd ./cmd/ps2servers-edge`. Both builds advertise
+`.chd.iso` aliases and virtual `.cue`/`.bin` pairs for supported raw
 CD CHD v5 track layouts (`MODE1_RAW`, `MODE2_RAW`, and `AUDIO`). The BIN
 contains 2352-byte sectors, omits subchannel data, and is read-only. Cooked CD
-tracks and legacy binary CD metadata are not advertised as CUE/BIN. Default
-builds list real CHD files raw and never substitute decoded data for them. Use
-Desktop/Core if you cannot provide CGO and libchdr on the target.
+tracks and legacy binary CD metadata are not advertised as CUE/BIN. Generic
+CGO-free downloads list only the original CHD files.
 
 ## UDPBD
 

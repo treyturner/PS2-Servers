@@ -1,0 +1,78 @@
+name: Promote image
+
+on:
+  workflow_dispatch:
+    inputs:
+      dev-tag:
+        description: Tested development tag (vVERSION-dev.FULL_SHA)
+        type: string
+        required: true
+      is-latest:
+        description: Also tag this release as latest
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: promote-ps2-servers-edge
+
+jobs:
+  promote:
+    if: github.repository == 'treyturner/PS2-Servers' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/registry-login
+        id: registry
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          forgejo-token: ${{ secrets.FORGEJO_REGISTRY_TOKEN }}
+          forgejo-username: ${{ vars.FORGEJO_REGISTRY_USERNAME }}
+      - name: Verify and promote dev manifests
+        shell: bash
+        env:
+          DEV_TAG: ${{ inputs.dev-tag }}
+          IS_LATEST: ${{ inputs.is-latest }}
+          GHCR_IMAGE: ${{ steps.registry.outputs.ghcr-image }}
+          FORGEJO_IMAGE: ${{ steps.registry.outputs.forgejo-image }}
+        run: |
+          source .github/scripts/edge-image-index.sh
+          if [[ ! "$DEV_TAG" =~ ^(v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)-dev\.[0-9a-f]{40}$ ]]; then
+            echo 'Enter a tested development tag in the form vVERSION-dev.FULL_SHA' >&2
+            exit 1
+          fi
+          release_tag="${BASH_REMATCH[1]}"
+
+          images=("$GHCR_IMAGE" "$FORGEJO_IMAGE")
+          digest=$(edge_index_digest "$GHCR_IMAGE:$DEV_TAG")
+          mirror_digest=$(edge_index_digest "$FORGEJO_IMAGE:$DEV_TAG")
+          if [[ "$digest" != "$mirror_digest" ]]; then
+            echo "The two registries must have the same qualified index for $DEV_TAG" >&2
+            exit 1
+          fi
+
+          for image in "${images[@]}"; do
+            tags=("$image:$release_tag")
+            if [[ "$IS_LATEST" == true ]]; then
+              tags+=("$image:latest")
+            fi
+            args=()
+            for tag in "${tags[@]}"; do
+              args+=(--tag "$tag")
+            done
+            docker buildx imagetools create --prefer-index=false "${args[@]}" "$image@$digest"
+            for tag in "${tags[@]}"; do
+              promoted=$(edge_index_digest "$tag")
+              if [[ "$promoted" != "$digest" ]]; then
+                echo "$tag points to $promoted, expected qualified index $digest" >&2
+                exit 1
+              fi
+              echo "Verified $tag at $promoted (linux/amd64 and linux/arm64)"
+            done
+          done

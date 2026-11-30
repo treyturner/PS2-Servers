@@ -30,6 +30,7 @@ jobs:
   # skip everything that needs it. The script no-ops when there is no tag.
   verify-version:
     name: Verify tag matches source version
+    if: github.repository == 'NathanNeurotic/PS2-Servers'
     runs-on: ubuntu-latest
     permissions:
       contents: read

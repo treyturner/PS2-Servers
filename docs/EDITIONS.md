@@ -50,9 +50,9 @@ Current Edge scope:
 - text or JSON logs
 - generic Linux, systemd, Docker, and OpenWrt deployment foundations
 
-Edge does not implement the HTTP game server, NFS or SMB2/3. Its generic static
-binaries also exclude CHD, which needs a native decoder such as `libchdr`.
-Desktop/Core continue to provide CHD where that library is available.
+Edge does not implement the HTTP game server, NFS or SMB2/3. The standard Edge
+Docker image bundles libchdr for CHD. Generic CGO-free Edge binaries omit that
+decoder. Desktop/Core provide CHD where libchdr is available.
 
 ## PS2 Servers Android
 
@@ -80,6 +80,6 @@ optionally share Mobile Data internet with your PS2. See [Android setup](ANDROID
 | Raspberry Pi | Edge |
 | OpenWrt router | Edge |
 | NAS or embedded Linux | Edge |
-| Need CHD now | Desktop/Core |
+| Need CHD | Edge Docker image or Desktop/Core with libchdr |
 | Need UDPBD | Any edition; validate the chosen build and loader on your console |
 | Need HTTP game serving, NFS or SMB2/3 | Desktop, Core, or Android |
