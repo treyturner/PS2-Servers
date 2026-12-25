@@ -67,7 +67,14 @@ jobs:
               BEFORE=$(git merge-base "$BEFORE" "$AFTER")
             fi
           fi
-          git log --format='%H%x00%B%x00' "$BEFORE..$AFTER" > /tmp/attribution-pushed-commits.log
+          # A fork sync brings in existing upstream commits. Check the merge
+          # itself and every new fork commit, including commits on side branches.
+          exclude=()
+          if [ "${GITHUB_REPOSITORY:-}" = "treyturner/PS2-Servers" ]; then
+            git fetch --no-tags https://github.com/NathanNeurotic/PS2-Servers.git refs/heads/main
+            exclude=(--not FETCH_HEAD)
+          fi
+          git log --format='%H%x00%B%x00' "$BEFORE..$AFTER" "${exclude[@]}" > /tmp/attribution-pushed-commits.log
           if [ ! -s /tmp/attribution-pushed-commits.log ]; then
             echo "No new commit messages in this range; nothing to validate."
           else

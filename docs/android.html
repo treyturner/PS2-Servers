@@ -35,7 +35,8 @@
 
     <h4>Start</h4>
     <a href="getting-started.html"><span class="icon icon-start"></span>Getting Started</a>
-    <a href="editions.html"><span class="icon icon-server"></span>Editions (Desktop/Core/Edge)</a>
+    <a href="editions.html"><span class="icon icon-server"></span>Editions</a>
+    <a href="desktop.html"><span class="icon icon-apps"></span>Desktop App</a>
     <a href="android.html" class="active"><span class="icon icon-usb"></span>Android &amp; Mobile Data</a>
     <a href="releases.html"><span class="icon icon-releases"></span>Downloads &amp; Releases</a>
 
@@ -54,12 +55,13 @@
     <a href="router-status.html"><span class="icon icon-settings"></span>Router &amp; Server Status</a>
 
     <h4>Operations &amp; Guides</h4>
+    <a href="troubleshooting.html"><span class="icon icon-troubleshoot"></span>Troubleshooting</a>
+    <a href="udpfs-diagnostics.html"><span class="icon icon-troubleshoot"></span>UDPFS Diagnostics</a>
     <a href="cli.html"><span class="icon icon-terminal"></span>Core CLI Reference</a>
     <a href="compression.html"><span class="icon icon-zso"></span>Compressed Disc Formats</a>
     <a href="protocol-compatibility.html"><span class="icon icon-fork-gaps"></span>Protocol Compatibility</a>
-    <a href="udpfs-diagnostics.html"><span class="icon icon-troubleshoot"></span>UDPFS Diagnostics</a>
     <a href="antivirus.html"><span class="icon icon-shield"></span>Antivirus &amp; Trust</a>
-    <a href="nbd-ps2client.html"><span class="icon icon-nbd"></span>Planned NBD &amp; ps2client</a>
+    <a href="nbd-ps2client.html"><span class="icon icon-nbd"></span>NBD &amp; ps2client (not implemented)</a>
 
     <h4>Reference</h4>
     <a href="credits.html"><span class="icon icon-credits"></span>Credits &amp; Sources</a>
@@ -95,11 +97,17 @@ sha256sum -c SHA256SUMS.txt --ignore-missing        # rolling main pre-releases
 gh attestation verify PS2Servers-android.apk -R NathanNeurotic/PS2-Servers</code></pre>
 <p>Tap the APK on your phone (allowing unknown apps when prompted) or install over USB debugging with <code>adb install -r PS2Servers-android.apk</code>.</p>
 
+<h3 id="updating">Updating</h3>
+<p>Open About &rarr; <b>Check for updates</b>. The app asks GitHub for the latest stable release, downloads the APK, checks it against the published SHA-256 and hands it to Android's installer. The first time, Android asks you to allow installs from PS2 Servers. Running servers stop while it installs, and your settings are kept. An APK you built yourself must be uninstalled first, because Android only accepts an update signed with the same key.</p>
+
 <h2 id="storage">2. Shared Games Folder (SAF &amp; Fallback)</h2>
 <ol>
   <li>Tap <b>Choose Folder (SAF)</b> to grant persistent access via Android's Storage Access Framework to the parent folder containing your uppercase <code>DVD/</code> and <code>CD/</code> directories.</li>
   <li>If your device uses a direct path, enter it under <b>Fallback path</b> or tap <b>Use App Folder</b> to serve files placed in the app's media directory.</li>
-  <li><b>CSO / ZSO compression</b> is enabled on UDPFS and HTTP by default and optional on SMBv1. <b>CHD</b> requires Desktop or Core.</li>
+  <li><b>CSO and ZSO</b> games are served as plain <code>.iso</code> files over UDPFS. Over HTTP, CSO is served as <code>.iso</code>, and ZSO is too in the RiptOPL game list format (otherwise it is sent as it is). SMBv1 can serve CSO as <code>.iso</code> when its compression option is on; ZSO is sent as it is. <b>CHD</b> games are served as plain <code>.iso</code> files the same way over UDPFS, HTTP and SMBv1; a CD game with several tracks still needs Desktop or Core. See <a href="compression.html">Compressed Disc Formats</a>.</li>
+  <li><b>Game Library</b> on the Storage page lists the games in <code>DVD/</code> and <code>CD/</code> with a search box; tap a game to read its disc ID from the disc itself. It only reads. Importing games, artwork and editing are on Desktop.</li>
+  <li><b>Session Summary</b> (off by default) prints one line per console in the Terminal page when a console goes quiet or a server stops.</li>
+  <li><b>RetroAchievements</b> (experimental, off by default) is the last card on the Servers page, on UDP port <code>18194</code>. Start it, tap <b>Open Achievement Account</b> and sign in on the page that opens in the phone's browser. That page is on the phone only. The app contacts <code>retroachievements.org</code> only while this server runs. Unlock sounds, <code>Caduceus</code> mode and stream files are on Desktop. Not yet tested on a phone or with a real PS2.</li>
   <li><b>UDPBD</b> automatically serves your Games Folder as a <b>Virtual exFAT</b> drive, or lets you pick a single raw <code>.iso</code> / <code>.img</code> file.</li>
 </ol>
 
@@ -110,10 +118,10 @@ gh attestation verify PS2Servers-android.apk -R NathanNeurotic/PS2-Servers</code
   </thead>
   <tbody>
     <tr><td><b>UDPFS</b></td><td>UDP <code>62966</code></td><td>Works directly on unrooted phones</td><td>Neutrino, NHDDL, RiptOPL</td></tr>
-    <tr><td><b>SMBv1</b></td><td>TCP <code>1025</code></td><td>TCP 445 requires root; use port 1025 in OPL or root 445 redirect</td><td>OPL, POPStarter, Launchstation</td></tr>
-    <tr><td><b>SMBv2 / SMBv3</b></td><td>TCP <code>1445</code></td><td>Set password or enable <b>Open Share</b>; custom port or root 445 redirect</td><td>Neutrino <code>usmb2</code> / <code>bsd-smb</code>, RiptOPL, Launchstation</td></tr>
+    <tr><td><b>SMBv1</b></td><td>TCP <code>1025</code></td><td>TCP 445 requires root; use port 1025 in OPL or root 445 redirect</td><td>OPL, POPStarter</td></tr>
+    <tr><td><b>SMBv2 / SMBv3</b></td><td>TCP <code>1445</code></td><td>Set password or enable <b>Open Share</b>; custom port or root 445 redirect</td><td>Neutrino <code>usmb2</code> / <code>bsd-smb</code>, RiptOPL</td></tr>
     <tr><td><b>HTTP</b></td><td>TCP <code>1100</code></td><td>Supports OPL <code>legacy-flat</code> and RiptOPL <code>riptopl-path-aware</code></td><td>OPL-HTTP, RiptOPL</td></tr>
-    <tr><td><b>NFSv4</b></td><td>TCP <code>2049</code></td><td>Export <code>/</code>; read-only unless <b>Allow writes</b> is enabled</td><td>Neutrino, RiptOPL, Launchstation (<code>unfs4</code>)</td></tr>
+    <tr><td><b>NFSv4</b></td><td>TCP <code>2049</code></td><td>Export <code>/</code>; read-only unless <b>Allow writes</b> is enabled</td><td>Neutrino, RiptOPL (<code>unfs4</code>)</td></tr>
     <tr><td><b>UDPBD</b></td><td>UDP <code>48573</code></td><td>Virtual exFAT folder mode or raw image mode; acquires MulticastLock</td><td>OPL, Neutrino UDPBD</td></tr>
   </tbody>
 </table>
@@ -157,7 +165,7 @@ gh attestation verify PS2Servers-android.apk -R NathanNeurotic/PS2-Servers</code
   <aside class="toc"><div class="toc-h">On this page</div><nav id="toc-nav"></nav></aside>
 </div>
 <footer>
-  <p><b>PS2 Servers Documentation</b> &mdash; Desktop GUI, Core CLI, Edge headless, and Android network servers for PlayStation 2 homebrew.
+  <p><b>PS2 Servers Documentation</b> &mdash; Desktop, Core, Edge and Android network servers for PlayStation 2 homebrew.
   In collaboration with <a href="https://github.com/FatBaldDad/PS2-EtherDrive">PS2-EtherDrive</a>.
   See <a href="credits.html">Credits &amp; Sources</a>.</p>
   <p class="prov-inline">Sister documentation projects:

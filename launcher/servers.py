@@ -175,7 +175,10 @@ def _smbv1_argv(v):
 # so the ceiling is a flag rather than a second server to keep in step.
 def _smb2_argv(v, smb_version):
     share = (v.get("share_name") or "games").strip() or "games"
-    args = ["--share", "{}={}".format(share, v["games_folder"]),
+    folder = (v.get("games_folder") or "").strip()
+    if not folder:
+        raise ValueError("SMB server requires a Games folder to share.")
+    args = ["--share", "{}={}".format(share, folder),
             "--smb-version", str(smb_version)]
     if v.get("port"):
         args += ["--port", str(v["port"])]
@@ -215,9 +218,9 @@ _SMB2_FIELDS = [
           help="The name typed after the IP on a client, and in OPL's "
                "Share field. 'games' is what the guides assume."),
     Field("port", "Port", "port", default=1445, advanced=False,
-          help="TCP port (default 1445). Windows itself and Neutrino's SMB "
-               "driver can only connect on 445 -- on Windows use the advanced "
-               "option below; on Linux/macOS set 445 here and run with sudo."),
+          help="TCP port (default 1445). Windows Explorer requires 445. "
+               "On Windows use the advanced option below; on Linux/macOS "
+               "set 445 here and run with sudo."),
     Field("username", "Username", "text", default="ps2",
           help="The name to enter on the client. SMB2/SMB3 clients require a "
                "login; there is no guest mode as in SMBv1."),
@@ -404,7 +407,9 @@ SMBV1 = ServerDef(
                    "SMBv1 sends it in the clear, so use SMBv2/SMBv3 if that "
                    "matters."),
         Field("port", "Port", "port", default=1025, advanced=False,
-              help="TCP port (default 1025). Ports below 1025 require Administrator."),
+              help="TCP port (default 1025). OPL supports this port; Neutrino "
+                   "requires port 445 and uses the SMB3 handoff. Ports below "
+                   "1025 require elevated privileges."),
         Field("read_only", "Read-only", "bool", default=False, advanced=True,
               help="No saves / no VMC writes."),
         Field("enable_compression", "Decompress CHD/CSO", "bool", default=False,
@@ -663,7 +668,9 @@ UDPBD = ServerDef(
     module_dir=_repo("udpbd_server"),
     fields=[
         Field("image_file", "Disk image", "file",
-              help="Choose an image file, or clear this field and select a raw drive below."),
+              help="An exFAT disk image (.img) with DVD/ and CD/ folders on it, not a game .iso. "
+                   "To share the folder your games are in, use Virtual exFAT folder instead. "
+                   "Clear this field to use a raw drive or virtual folder."),
         Field("raw_device", "Raw drive", "device",
               help="Shares all sectors. Read-only by default. Clear image and virtual-folder fields before selecting this mode."),
         Field("virtual_folder", "Virtual exFAT folder", "folder",

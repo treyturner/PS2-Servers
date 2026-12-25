@@ -5,7 +5,19 @@ set -euo pipefail
 image=${1:?usage: smoke-test.sh IMAGE PLATFORM [VERSION]}
 platform=${2:?specify linux/amd64 or linux/arm64}
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
-version=${3:-$(docker image inspect --platform "$platform" --format \
+
+# Older Docker CLIs can inspect single-platform images but cannot select a
+# manifest from a multi-platform image. Keep the architecture check explicit.
+inspect_flags=()
+if [[ $(docker image inspect --help) == *--platform* ]]; then
+  inspect_flags=(--platform "$platform")
+fi
+image_platform=$(docker image inspect "${inspect_flags[@]}" --format '{{.Os}}/{{.Architecture}}' "$image")
+if [[ "$image_platform" != "$platform" ]]; then
+  echo "Image inspect selected $image_platform, expected $platform" >&2
+  exit 1
+fi
+version=${3:-$(docker image inspect "${inspect_flags[@]}" --format \
   '{{index .Config.Labels "org.opencontainers.image.version"}}' "$image")}
 host=${UDPFS_TEST_HOST:-127.0.0.1}
 
@@ -39,7 +51,7 @@ import sys
 from pathlib import Path
 from tests.test_disc_identity import iso_fixture
 
-Path(sys.argv[1]).write_bytes(bytes(range(256)) * 4)
+Path(sys.argv[1]).write_bytes(bytes((i ^ (i >> 8)) & 255 for i in range(65536)))
 Path(sys.argv[2]).write_bytes(iso_fixture(nested=True))
 PY
 chmod 666 "$games/probe.iso"
@@ -78,16 +90,28 @@ if [[ "$headers" =~ [[:space:]](INTERP|DYNAMIC)[[:space:]] || "$dynamic" == *NEE
   echo "$platform Edge requires a dynamic loader or shared libraries" >&2
   exit 1
 fi
-size=$(docker image inspect --platform "$platform" --format '{{.Size}}' "$image")
+size=$(docker image inspect "${inspect_flags[@]}" --format '{{.Size}}' "$image")
 echo "$platform $version: static ELF ($(stat -c %s "$work/edge") bytes), image $size bytes"
 
-probe() {
-  timeout 5m python3 conformance/integration/udpfs_probe.py \
-    --host "$host" --root "$games" --expect-listed "$@"
-}
-probe --path probe.iso --expect-read-only
-probe --path dvd.chd.iso --expected-file "$expected/dvd.iso"
-probe --path legacy.chd.iso --expected-file "$expected/legacy.iso"
-probe --path mode2.chd.iso --expected-file "$expected/mode2.iso"
-probe --path mixed.cue --expected-file "$expected/mixed.cue"
-probe --path mixed.bin --expected-file "$expected/mixed.bin"
+timeout 5m python3 - "$host" "$games" "$expected" <<'PY'
+import sys
+from contextlib import ExitStack
+from pathlib import Path
+
+from conformance.integration.udpfs_probe import check_fixture
+
+host = sys.argv[1]
+games, expected = map(Path, sys.argv[2:])
+fixtures = [
+    ("probe.iso", games / "probe.iso", True, True),
+    ("dvd.chd.iso", expected / "dvd.iso", False, True),
+    ("legacy.chd.iso", expected / "legacy.iso", False, True),
+    ("mode2.chd.iso", expected / "mode2.iso", False, True),
+    ("mixed.cue", expected / "mixed.cue", False, False),
+    ("mixed.bin", expected / "mixed.bin", False, False),
+]
+with ExitStack() as sockets:
+    for path, reference, read_only, boot_read in fixtures:
+        check_fixture(sockets, host, 62966, path, reference.read_bytes(),
+                      read_only=read_only, listed=True, boot_read=boot_read)
+PY

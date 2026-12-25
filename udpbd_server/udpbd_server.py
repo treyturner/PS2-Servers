@@ -78,6 +78,25 @@ def unpack_block_type(datagram, offset=2):
 # --------------------------------------------------------------------------- #
 # Block device backed by an image file
 # --------------------------------------------------------------------------- #
+def _game_image_kind(f):
+    """Names the game image format of an open image file, or returns None.
+
+    A game .iso/.cso/.zso/.chd has no exFAT on it, so the PS2 mounts nothing and lists no games.
+    """
+    f.seek(0)
+    boot = f.read(512)
+    f.seek(0x8001)  # ISO 9660 primary volume descriptor: sector 16, after its type byte
+    iso = f.read(5)
+    f.seek(0)
+    for magic, name in ((b"CISO", ".cso"), (b"ZISO", ".zso"), (b"ZSO\x00", ".zso"), (b"MComprHD", ".chd")):
+        if boot.startswith(magic):
+            return name
+    # A disk (MBR/GPT boot signature) or a bare exFAT volume is served whatever its later bytes hold.
+    if boot[3:11] == b"EXFAT   " or boot[510:512] == b"\x55\xaa":
+        return None
+    return ".iso" if iso == b"CD001" else None
+
+
 class BlockDevice:
     def __init__(self, path, read_only=False):
         if path.startswith(("\\\\.\\", "\\\\?\\")):
@@ -111,6 +130,18 @@ class BlockDevice:
         except BaseException:
             self._f.close()
             raise
+        if self.size // SECTOR_SIZE > 0xFFFFFFFF:
+            # The protocol's sector count is 32 bits; a bigger image could not
+            # even be announced to the console.
+            self._f.close()
+            raise ValueError("Image is larger than 2 TiB, the most UDPBD can serve")
+        kind = _game_image_kind(self._f)
+        if kind:
+            self._f.close()
+            raise ValueError(
+                "this is a {} game image, not a disk. UDPBD serves a whole exFAT disk with DVD/ and CD/ "
+                "folders on it, so the PS2 would see no games. To share the folder your games are in, use "
+                "Virtual exFAT folder (--virtual-exfat) on the folder that holds DVD/ and CD/.".format(kind))
 
     def sector_count(self):
         return self.size // SECTOR_SIZE
@@ -251,6 +282,9 @@ class UdpbdServer:
             if getattr(self.bd, "is_raw", False):
                 self.bd.seek(sector_nr, sector_count)
             else:
+                if sector_nr + sector_count > self.bd.sector_count():
+                    # Writing past the end would grow the image file.
+                    raise OSError(errno.EINVAL, "Write request exceeds image size")
                 self.bd.seek(sector_nr)
         except OSError:
             self._record(addr, "errors")

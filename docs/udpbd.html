@@ -35,7 +35,8 @@
 
     <h4>Start</h4>
     <a href="getting-started.html"><span class="icon icon-start"></span>Getting Started</a>
-    <a href="editions.html"><span class="icon icon-server"></span>Editions (Desktop/Core/Edge)</a>
+    <a href="editions.html"><span class="icon icon-server"></span>Editions</a>
+    <a href="desktop.html"><span class="icon icon-apps"></span>Desktop App</a>
     <a href="android.html"><span class="icon icon-usb"></span>Android &amp; Mobile Data</a>
     <a href="releases.html"><span class="icon icon-releases"></span>Downloads &amp; Releases</a>
 
@@ -54,12 +55,13 @@
     <a href="router-status.html"><span class="icon icon-settings"></span>Router &amp; Server Status</a>
 
     <h4>Operations &amp; Guides</h4>
+    <a href="troubleshooting.html"><span class="icon icon-troubleshoot"></span>Troubleshooting</a>
+    <a href="udpfs-diagnostics.html"><span class="icon icon-troubleshoot"></span>UDPFS Diagnostics</a>
     <a href="cli.html"><span class="icon icon-terminal"></span>Core CLI Reference</a>
     <a href="compression.html"><span class="icon icon-zso"></span>Compressed Disc Formats</a>
     <a href="protocol-compatibility.html"><span class="icon icon-fork-gaps"></span>Protocol Compatibility</a>
-    <a href="udpfs-diagnostics.html"><span class="icon icon-troubleshoot"></span>UDPFS Diagnostics</a>
     <a href="antivirus.html"><span class="icon icon-shield"></span>Antivirus &amp; Trust</a>
-    <a href="nbd-ps2client.html"><span class="icon icon-nbd"></span>Planned NBD &amp; ps2client</a>
+    <a href="nbd-ps2client.html"><span class="icon icon-nbd"></span>NBD &amp; ps2client (not implemented)</a>
 
     <h4>Reference</h4>
     <a href="credits.html"><span class="icon icon-credits"></span>Credits &amp; Sources</a>
@@ -78,7 +80,7 @@ If your goal is to browse and launch <b>many games</b> from a folder such as <co
 <ul>
   <li>A PS2 with working Ethernet and a compatible <b>UDPBD block-device driver</b> in the exact loader/build you are using. UDPFS support by itself is <b>not</b> UDPBD support.</li>
   <li>The PS2 and server PC on a network where UDP broadcast and replies can pass. Put them on the same broadcast LAN for a first test; routed networks may drop discovery.</li>
-  <li>One valid raw disk image, such as <code>D:\PS2Images\game.iso</code> or <code>/srv/images/disk.img</code>, <b>whose internal format your client expects</b>. An optical ISO, filesystem image, and partitioned hard-drive image are not interchangeable merely because UDPBD can expose their sectors.</li>
+  <li>One exFAT disk with <code>DVD/</code> and <code>CD/</code> folders on it: a disk image such as <code>D:\PS2Images\disk.img</code>, a raw drive, or a <b>Virtual exFAT folder</b> made from the folder that holds <code>DVD/</code> and <code>CD/</code>. A game <code>.iso</code> is not a disk: served on its own, the PS2 lists no games, so the server refuses it.</li>
   <li>Firewall permission for <b>UDP 48573</b>. Do not forward this unauthenticated service to the internet.</li>
 </ul>
 
@@ -101,7 +103,7 @@ If your goal is to browse and launch <b>many games</b> from a folder such as <co
 <ol>
 <li>Download and open <a href="releases.html">PS2 Servers Desktop</a>.</li>
 <li>Check the <b>LAN IP</b> selector. Choose the PC's interface connected to the PS2.</li>
-<li>On the <b>UDPBD</b> card, select <b>Disk image</b> &rarr; <b>Browse</b> and choose one <code>.iso</code> or <code>.img</code> <b>file</b>, not <code>DVD/</code>, <code>CD/</code> or their parent.</li>
+<li>On the <b>UDPBD</b> card, either select <b>Virtual exFAT folder</b> and choose the folder that holds <code>DVD/</code> and <code>CD/</code> (easiest), or select <b>Disk image</b> &rarr; <b>Browse</b> and choose an exFAT disk image (<code>.img</code>). Not a game <code>.iso</code>.</li>
 <li>Enable <b>Read-only</b> under advanced settings for an initial test, then click <b>Start</b>.</li>
 <li>Open <b>Terminal</b> and confirm it reports the selected image and listening port <b>48573</b>.</li>
 </ol>
@@ -171,7 +173,7 @@ Include the PS2 model, loader name/build, Desktop/Core/Edge version, selected pr
   <aside class="toc"><div class="toc-h">On this page</div><nav id="toc-nav"></nav></aside>
 </div>
 <footer>
-  <p><b>PS2 Servers Documentation</b> &mdash; Desktop GUI, Core CLI and Edge headless network servers for PlayStation 2 homebrew.
+  <p><b>PS2 Servers Documentation</b> &mdash; Desktop, Core, Edge and Android network servers for PlayStation 2 homebrew.
   In collaboration with <a href="https://github.com/FatBaldDad/PS2-EtherDrive">PS2-EtherDrive</a>.
   See <a href="credits.html">Credits &amp; Sources</a>.</p>
   <p class="prov-inline">Sister documentation projects:

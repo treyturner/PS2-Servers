@@ -68,26 +68,51 @@ Compression & image formats on Android:
 
 - **ISO / CSO / ZSO:** served natively, with transparent CSO/ZSO `.iso`
   decompression enabled by default for UDPFS and HTTP (optional for SMBv1).
-- **CHD:** not bundled in the Android APK; use Desktop or Core for `.chd`.
+- **CHD:** served as a plain `.iso` over UDPFS, HTTP and (with its option on)
+  SMBv1, decoded by the same `libchdr` the desktop uses. A CD CHD is served as
+  one `.iso` of its data; the `.cue`/`.bin` view of a multi-track CD CHD is
+  Desktop/Core only.
 - **UDPBD:** serves your chosen Games Folder as a **Virtual exFAT** drive
   automatically, or a single raw `.iso`/`.img` file selected via SAF or path.
+
+**Game Library** (Storage page) lists the images in `DVD/` and `CD/` with their
+title, size, format and the ID in the file name, with a search box. Tap a game
+to read its disc ID from the disc itself (`SYSTEM.CNF` and the program it
+names), the same check the desktop **Inspect disc IDs** runs; a mismatch with
+the file name is shown. It is read-only and keeps nothing: importing images,
+artwork conversion, and editing titles or IDs are Desktop only.
+
+**RetroAchievements** (experimental, off by default) is the last card on the
+Servers page. It runs the desktop's achievement engine (`xeRAbora` mode) on UDP
+port `18194` for achievement-enabled RiptOPL builds. Start it, tap **Open
+Achievement Account** and sign in on the page that opens in the phone's
+browser; that page is on the phone only (`127.0.0.1:18196`). The sign-in is
+kept in the app's private storage. The app talks to `retroachievements.org`
+only while this server is running. Not on Android: unlock sounds, `Caduceus`
+mode, the OBS/stream files, the network gamepad and Discord Rich Presence. It
+has not yet been tested on a phone or with a real PS2.
+
+**Session Summary** (off by default, in each server's settings except NFS)
+prints one `SESSION` line per console in the Terminal page when the console has
+been quiet for a minute or the server stops. It is the same line the desktop
+servers print; see [HTTP: Session summary](HTTP.md#session-summary-opt-in).
 
 ## Supported servers & port 445
 
 | Server | Protocol | Default Port | PS2 Client Targets |
 | --- | --- | --- | --- |
 | UDPFS | UDP | `62966` (`0xF5F6`) | NHDDL, Neutrino, RiptOPL (`Auto` / `Standard` / `Modulo`) |
-| SMBv1 | TCP | `1025` | OPL, POPStarter, Launchstation (`share`: `games`, `user`: `guest`) |
-| SMBv2 | TCP | `1445` | Neutrino `usmb2`, RiptOPL, Launchstation (dialect `2.0.2`–`2.1`) |
-| SMBv3 | TCP | `1445` | Neutrino `bsd-smb`, Windows 11 clients (dialect `3.0.2`, `IPC$` `srvsvc`) |
+| SMBv1 | TCP | `1025` | OPL, POPStarter (`share`: `games`, `user`: `guest`) |
+| SMBv2 | TCP | `1445` | RiptOPL (dialect `2.0.2`–`2.1`) |
+| SMBv3 | TCP | `1445` | Neutrino SMB (`usmb2`) and Windows 11 clients, both of which need TCP 445 (dialect `3.0.2`, `IPC$` `srvsvc`) |
 | HTTP | TCP | `1100` | OPL-HTTP (`legacy-flat`) and RiptOPL (`riptopl-path-aware`) |
-| NFSv4 | TCP | `2049` | `unfs4` (Neutrino, RiptOPL, Launchstation `nfs:`) |
+| NFSv4 | TCP | `2049` | `unfs4` (Neutrino, RiptOPL) |
 | UDPBD | UDP | `48573` (`0xBDBD`) | OPL and Neutrino UDPBD (`Virtual exFAT` or raw `.iso`/`.img`) |
 
 Android prevents unprivileged apps from binding TCP port `445`.
 
 - **Unrooted devices:** keep `SMBv1` on `1025` and `SMBv2`/`SMBv3` on `1445` and
-  set that custom port in OPL/RiptOPL/Launchstation, or use `UDPFS` (`62966`),
+  set that custom port in OPL/RiptOPL, or use `UDPFS` (`62966`),
   `HTTP` (`1100`), `NFSv4` (`2049`), or `UDPBD` (`48573`).
 - **Rooted devices:** open **Settings** on an SMB card and check **Redirect TCP
   445 -> Port (requires root)**. Starting the server installs an `iptables` NAT

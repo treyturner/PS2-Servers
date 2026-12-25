@@ -1,5 +1,5 @@
 <!-- project-links:start (generated, see https://github.com/NathanNeurotic/NathanNeurotic/tree/main/project-links) -->
-<p align="center"><sub><a href="https://github.com/NathanNeurotic/RiptOPL">RiptOPL</a> · <a href="https://github.com/NathanNeurotic/Launchstation">Launchstation</a> · <b>PS2-Servers</b> · <a href="https://github.com/NathanNeurotic/launcHER">launcHER</a> · <a href="https://github.com/NathanNeurotic/Simple-Media-System">Simple-Media-System</a> · <a href="https://github.com/NathanNeurotic/POPSLoader">POPSLoader</a></sub></p>
+<p align="center"><sub><a href="https://github.com/NathanNeurotic/RiptOPL">RiptOPL</a> · <b>PS2-Servers</b> · <a href="https://github.com/NathanNeurotic/launcHER">launcHER</a> · <a href="https://github.com/NathanNeurotic/Simple-Media-System">Simple-Media-System</a> · <a href="https://github.com/NathanNeurotic/POPSLoader">POPSLoader</a> · <a href="https://github.com/NathanNeurotic/cAIntroller">cAIntroller</a> · <a href="https://github.com/NathanNeurotic/PS2SP">PlayStation 2 Software Plaza</a></sub></p>
 <p align="center"><sub><b>English</b> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es">Español</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=pt&amp;_x_tr_hl=pt">Português (Brasil)</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=pt-PT&amp;_x_tr_hl=pt-PT">Português</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=fr&amp;_x_tr_hl=fr">Français</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=de&amp;_x_tr_hl=de">Deutsch</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=it&amp;_x_tr_hl=it">Italiano</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=nl&amp;_x_tr_hl=nl">Nederlands</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=da&amp;_x_tr_hl=da">Dansk</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=sv&amp;_x_tr_hl=sv">Svenska</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=pl&amp;_x_tr_hl=pl">Polski</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=cs&amp;_x_tr_hl=cs">Čeština</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=hr&amp;_x_tr_hl=hr">Hrvatski</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=sr&amp;_x_tr_hl=sr">Српски</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=bg&amp;_x_tr_hl=bg">Български</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=ru&amp;_x_tr_hl=ru">Русский</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=el&amp;_x_tr_hl=el">Ελληνικά</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=hu&amp;_x_tr_hl=hu">Magyar</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=ro&amp;_x_tr_hl=ro">Română</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=gl&amp;_x_tr_hl=gl">Galego</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=sq&amp;_x_tr_hl=sq">Shqip</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=tr&amp;_x_tr_hl=tr">Türkçe</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=ar&amp;_x_tr_hl=ar">العربية</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=fa&amp;_x_tr_hl=fa">فارسی</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=ja&amp;_x_tr_hl=ja">日本語</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=ko&amp;_x_tr_hl=ko">한국어</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=zh-CN&amp;_x_tr_hl=zh-CN">简体中文</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=zh-TW&amp;_x_tr_hl=zh-TW">繁體中文</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=vi&amp;_x_tr_hl=vi">Tiếng Việt</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=lo&amp;_x_tr_hl=lo">ລາວ</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=id&amp;_x_tr_hl=id">Bahasa Indonesia</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=tl&amp;_x_tr_hl=tl">Filipino</a> · <a href="https://github-com.translate.goog/NathanNeurotic/PS2-Servers?_x_tr_sl=en&amp;_x_tr_tl=ceb&amp;_x_tr_hl=ceb">Cebuano</a> <i>(automatic translation by Google)</i></sub></p>
 <!-- project-links:end -->
 
@@ -11,7 +11,10 @@
 
 *in collaboration with https://github.com/FatBaldDad/PS2-EtherDrive*
 
-📖 **Documentation Site:** [https://nathanneurotic.github.io/PS2-Servers/](https://nathanneurotic.github.io/PS2-Servers/)  
+📖 **Documentation Site:** [https://nathanneurotic.github.io/PS2-Servers/](https://nathanneurotic.github.io/PS2-Servers/)
+([Getting started](https://nathanneurotic.github.io/PS2-Servers/getting-started.html) ·
+[Desktop app](https://nathanneurotic.github.io/PS2-Servers/desktop.html) ·
+[Troubleshooting](https://nathanneurotic.github.io/PS2-Servers/troubleshooting.html))  
 🎮 **Console Loader Docs:** [RiptOPL Documentation](https://nathanneurotic.github.io/RiptOPL/)
 
 
@@ -30,11 +33,14 @@ does not add that protocol to a PS2 application.
 | SMBv1 | TCP 1025 in Desktop; 1111 in Core/standalone | Guest file sharing for OPL and other SMBv1 clients |
 | SMBv2 / SMBv3 | TCP 1445 | Authenticated file sharing for clients that support these dialects; not a replacement for SMBv1 in an SMBv1-only loader |
 | HTTP | TCP 1100 | Experimental game streaming for compatible OPL HTTP clients, with an opt-in RiptOPL path-aware game list; see [HTTP setup and validation](docs/HTTP.md) |
-| NFS | TCP 2049 (fixed) | Experimental NFS 4.0 game folder for unfs4 clients (RiptOPL's NFS protocol, Neutrino's NFS mode, Launchstation's `nfs:` driver); read-only unless Allow writes is on; see [NFS setup](docs/NFS.md) |
+| NFS | TCP 2049 (fixed) | Experimental NFS 4.0 game folder for unfs4 clients (RiptOPL's NFS protocol, Neutrino's NFS mode); read-only unless Allow writes is on; see [NFS setup](docs/NFS.md) |
 | UDPBD | UDP 48573 (`0xBDBD`) | Image, raw drive or virtual exFAT folder served as a block device |
 
 Desktop has seven game/file server cards plus [RetroAchievements](docs/RETROACHIEVEMENTS.md)
-with xeRAbora and Caduceus console modes. Edge provides UDPFS, SMBv1, UDPBD, and a separate
+with xeRAbora and Caduceus console modes and an experimental
+[network gamepad](docs/RETROACHIEVEMENTS.md#network-gamepad-experimental). Each has its
+own page, opened from the side panel on the left of the window (a row of tabs in
+v0.9.9 and earlier). Edge provides UDPFS, SMBv1, UDPBD, and a separate
 HTTP **management dashboard**; it does not provide the HTTP game server, NFS or SMB2/3.
 Android provides all seven server modes (UDPFS, SMBv1, SMBv2/3, HTTP, NFSv4, and UDPBD),
 Storage Access Framework folder access, and Mobile Data internet sharing guidance (including an
@@ -43,12 +49,12 @@ optional root TCP 445 redirect and NAT bridge). See [editions](docs/EDITIONS.md)
 
 ## Optional desktop game library
 
-Desktop now has a **LIBRARY** tab: a searchable SQLite catalogue of PS2 images,
+Desktop now has a **LIBRARY** page: a searchable SQLite catalogue of PS2 images,
 a safe CD/DVD folder scan, optional ISO/CSO/ZSO/CHD imports, editable game titles
 and disc IDs, and 8-bit PNG artwork conversion to the chosen `ART/` folder.
 Use **Setup guide** for a six-step LAN/share/console walkthrough. The companion
 also supports JSON metadata import/export and online SQLite backups.
-**RiptOPL settings…** (ABOUT tab) shows a server card's values as the exact
+**RiptOPL settings…** (ABOUT page) shows a server card's values as the exact
 `conf_network.cfg` / `settings_riptopl.cfg` lines RiptOPL reads, to type in on the console
 or copy into those files. It never includes the PS2's own address or a password.
 
@@ -100,9 +106,10 @@ the library does not need a server to be running.
 
 ## Quick start
 
-1. Download from [GitHub Releases](https://github.com/NathanNeurotic/PS2-Servers/releases).
-   Use the newest **pre-release** for current development builds; a tagged release
-   may be older. Read that release's download table for the assets actually built.
+1. Download the latest stable release from
+   [GitHub Releases](https://github.com/NathanNeurotic/PS2-Servers/releases/latest).
+   The newest **pre-release** on the releases page is the current development build:
+   newer, but less tested. Read that release's download table for the assets actually built.
 2. Extract the Desktop package and launch `PS2Servers.exe` on Windows, the
    executable on Linux, or the `.app` on macOS. Keep a portable build's files together.
 3. Choose the **protocol your PS2 client actually supports**. For **UDPFS, SMB,
@@ -139,6 +146,7 @@ does not add VMC support to a loader that lacks it.
 | macOS Apple Silicon / Intel | `PS2Servers-macos-arm64.zip` / `PS2Servers-macos-x64.zip` |
 | Android 5.0+ phone or tablet | `PS2Servers-android.apk` (universal APK; see [Android setup](docs/ANDROID.md)) |
 | ARM/MIPS/router/headless systems | See the [Edge build picker](docs/EDGE-WHICH-BUILD.md), or run Core with Python |
+| Docker or Unraid (Linux amd64/arm64) | Core image `ghcr.io/nathanneurotic/ps2-servers` (every server) or the small Edge image `ghcr.io/nathanneurotic/ps2-servers-edge`, both with CHD support over UDPFS and published with each tagged release; see the [Docker setup](packaging/docker/README.md) |
 
 Packaged Desktop includes Python; a separate Python installation is unnecessary.
 The x64 packages need Windows 10 or 11. The x86 package is built with Python 3.8,
@@ -198,7 +206,7 @@ settings so a service log can identify the running configuration.
 
 ## External-drive access
 
-The optional Library tab can index root-level and nested images when **Include
+The optional Library page can index root-level and nested images when **Include
 root and subfolders** is selected. Scanning remains top-level `CD/` and `DVD/`
 by default. See [library indexing](docs/LIBRARY-INDEXING.md) for depth/work
 limits, cancellation, unknown media, and console launch limitations.
@@ -387,12 +395,23 @@ See [protocol compatibility](docs/PROTOCOL-COMPATIBILITY.md) for the Core/Edge
 differences and [handoff diagnostics](docs/UDPFS-HANDOFF-DIAGNOSTICS.md) for optional
 deeper investigation after the simple setup checks.
 
+## Troubleshooting
+
+Start with the [troubleshooting page](https://nathanneurotic.github.io/PS2-Servers/troubleshooting.html):
+no connection, empty game list, games that list but do not start, ports in use,
+saves that do not write, and antivirus. Test with a plain `.iso` first.
+
+If UDPFS will not start on Windows with socket error 10013 or 10048, another
+program holds the port or Windows has reserved it. See
+[Core troubleshooting](docs/UDPFS-CORE-TROUBLESHOOTING.md) and
+[UDPFS diagnostics](https://nathanneurotic.github.io/PS2-Servers/udpfs-diagnostics.html#wont-start).
+
 ## Direct cable and saved settings
 
 For a dedicated PS2-to-PC cable, enable **PS2 is plugged directly into this PC**.
 The helper selects a suitable interface, temporarily configures its address,
 and offers DHCP to one console. This requires administrator/root permission.
-Use the DIRECT tab's reported values; do not enable the helper on a router LAN.
+Use the DIRECT page's reported values; do not enable the helper on a router LAN.
 
 Windows also attempts to accommodate a console using a static IP. Linux/macOS
 direct-link setup is experimental and may require changing the console to DHCP
@@ -428,8 +447,9 @@ Desktop/Core UDPFS exposes supported CHD/CSO/ZSO images as virtual `.iso` files.
 CSO uses the standard library, ZSO needs `lz4`, and CHD needs native `libchdr`.
 Release builds bundle the optional libraries; use the **Compression support**
 panel to check the running build. Missing libraries leave those UDPFS formats
-unadvertised. Edge supports CSO/ZSO but not CHD. HTTP decodes CHD/CSO on the
-server. Its default flat game list passes ZSO through for the client to decode;
+unadvertised. Edge supports CSO/ZSO, and its Docker image includes CHD support
+through libchdr. Generic CGO-free Edge downloads omit CHD. HTTP decodes CHD/CSO
+on the server. Its default flat game list passes ZSO through for the client to decode;
 the RiptOPL path-aware list decodes ZSO too, because RiptOPL cannot.
 
 See [compression dependencies](docs/optional-compression-dependencies.md).
@@ -443,8 +463,8 @@ separate authenticated server, normally on TCP 1445.
 
 Windows Firewall changes are limited to rules named `PS2 Servers - ...`.
 Firewall actions, direct-link configuration, and optional **Take port 445**
-require elevation. Take port 445 temporarily stops Windows File Sharing (and,
-for SMB2/3, the `srv`/`srv2`/`srvnet` drivers that keep the port bound) while
+require elevation. Take port 445 temporarily stops Windows File Sharing (and
+the `srv`/`srv2`/`srvnet` drivers that keep the port bound) while
 the server runs, and starts them again on Stop; default custom-port serving
 does not need administrator rights. The SMB2/3 server signs, so Windows 11's
 default signing requirement is met with a password card.
@@ -495,7 +515,7 @@ Please read this before using PS2 Servers.
   trademarks of Sony Interactive Entertainment. This is an independent, unofficial
   fan/homebrew project with no affiliation, sponsorship, or endorsement from Sony,
   the Open PS2 Loader team, or any other rights holder. See [`NOTICE.md`](NOTICE.md).
-- **Trusted networks only.** SMBv1, UDPFS, UDPBD, and HTTP serving are unauthenticated and designed
+- **Trusted networks only.** SMBv1, UDPFS, UDPBD, HTTP and NFS serving are unauthenticated and designed
   for a private home LAN. Do not expose them to the internet or run them on
   untrusted networks.
 - **Data-loss risk.** Writable modes let the PlayStation 2 write to the folders and
@@ -549,11 +569,11 @@ PS2 Servers builds on the following projects and contributions:
 - **Ronnie Sahlberg — [@sahlberg](https://github.com/sahlberg)** — author of
   **[unfs4](https://github.com/sahlberg/unfs4)**, the PS2 NFS client in RiptOPL's NFS
   protocol, Neutrino's NFS mode
-  ([ps2max32/neutrino PR #240](https://github.com/ps2max32/neutrino/pull/240)) and
-  Launchstation's `nfs:` driver, which the **NFS** card serves; of
+  ([ps2max32/neutrino PR #240](https://github.com/ps2max32/neutrino/pull/240)),
+  which the **NFS** card serves; of
   **[usmb2](https://github.com/sahlberg/usmb2)**, the SMB client in Neutrino's SMB mode
   ([ps2max32/neutrino PR #236](https://github.com/ps2max32/neutrino/pull/236)), which the
-  **SMBv3** card serves, and in the `smb2man` driver RiptOPL and Launchstation browse
+  **SMBv3** card serves, and in the `smb2man` driver RiptOPL browses
   SMB2/3 shares with; and of **[libsmb2](https://github.com/sahlberg/libsmb2)**. Our
   NFS and SMB conformance tests build unfs4, usmb2 and libsmb2 and run them against our
   servers.
@@ -565,6 +585,8 @@ PS2 Servers builds on the following projects and contributions:
 - The folks behind **CHD ([libchdr](https://github.com/rtissera/libchdr) / MAME)**,
   **CSO**, and **ZSO** — the compressed‑image formats UDPFS decompresses on the fly.
 - **v_txl** (Discord) — for dedicated testing and hardware validation of Modulo UDPFS mode and direct ethernet link connectivity.
+
+- **[Windows10User2](https://github.com/Windows10User2)** — for detailed real-PS2 network testing and feedback across SMB, UDPBD, UDPFS and compressed game images, including follow-up validation.
 
 ### What's original here
 
